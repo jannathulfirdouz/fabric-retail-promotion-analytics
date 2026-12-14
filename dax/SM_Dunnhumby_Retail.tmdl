@@ -1,0 +1,1059 @@
+createOrReplace
+
+	model Model
+		culture: en-US
+		defaultPowerBIDataSourceVersion: powerBI_V3
+		sourceQueryCulture: en-US
+		dataAccessOptions
+			legacyRedirects
+			returnErrorValuesAsNull
+
+		table dim_campaign
+			lineageTag: 759f4032-e5b1-4d97-b53a-ee9c7234da76
+			sourceLineageTag: [dbo].[dim_campaign]
+
+			column campaign
+				dataType: int64
+				formatString: 0
+				lineageTag: 711fddc6-1fd4-465c-bcb9-3fd05e030d01
+				sourceLineageTag: campaign
+				summarizeBy: none
+				sourceColumn: campaign
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column campaign_type
+				dataType: string
+				lineageTag: 5e69b4ac-bd01-47de-86a9-9eea4f66b2b7
+				sourceLineageTag: campaign_type
+				summarizeBy: none
+				sourceColumn: campaign_type
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column start_date
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 5962cab4-fadd-4c0d-9e90-88a57cd73d7a
+				sourceLineageTag: start_date
+				summarizeBy: none
+				sourceColumn: start_date
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column end_date
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: fa02f9e9-20c1-4f90-9277-64fc77e4650e
+				sourceLineageTag: end_date
+				summarizeBy: none
+				sourceColumn: end_date
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column duration_days
+				dataType: int64
+				formatString: 0
+				lineageTag: 90d3dfc9-de91-4bb6-bbd4-8a8f4446d9fa
+				sourceLineageTag: duration_days
+				summarizeBy: none
+				sourceColumn: duration_days
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_campaign = entity
+				mode: directLake
+				source
+					entityName: dim_campaign
+					schemaName: dbo
+					expressionSource: 'DirectLake - WH_Gold'
+
+		table dim_date
+			lineageTag: 877013e3-9bd8-42fc-937e-6f34a080512f
+			sourceLineageTag: [dbo].[dim_date]
+			dataCategory: Time
+
+			column date
+				dataType: dateTime
+				isKey
+				formatString: General Date
+				lineageTag: 987114c4-3053-4736-8e1f-a9bc5672581c
+				sourceLineageTag: date
+				summarizeBy: none
+				sourceColumn: date
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column day_no
+				dataType: int64
+				formatString: 0
+				lineageTag: 486e3646-98e6-466a-93ec-4ae6fee81d69
+				sourceLineageTag: day_no
+				summarizeBy: none
+				sourceColumn: day_no
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column year
+				dataType: int64
+				formatString: 0
+				lineageTag: 7f9abe93-511d-4bdf-ba91-bc020bb43230
+				sourceLineageTag: year
+				summarizeBy: none
+				sourceColumn: year
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column quarter_no
+				dataType: int64
+				formatString: 0
+				lineageTag: 38872c9f-38b4-4ae2-87b7-710467d093af
+				sourceLineageTag: quarter_no
+				summarizeBy: none
+				sourceColumn: quarter_no
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column month_no
+				dataType: int64
+				formatString: 0
+				lineageTag: 599d2041-b385-4517-a42d-a76f901e253a
+				sourceLineageTag: month_no
+				summarizeBy: none
+				sourceColumn: month_no
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column month_name
+				dataType: string
+				lineageTag: 9faf1b7d-b46e-4bb0-87e2-5eb5f77a65bb
+				sourceLineageTag: month_name
+				summarizeBy: none
+				sourceColumn: month_name
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column year_month
+				dataType: string
+				lineageTag: 646183f6-078e-4e3e-8b2a-a7f2181333f9
+				sourceLineageTag: year_month
+				summarizeBy: none
+				sourceColumn: year_month
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column day_name
+				dataType: string
+				lineageTag: cb9f47d2-cf02-416c-b223-ecfe9eb9b0c5
+				sourceLineageTag: day_name
+				summarizeBy: none
+				sourceColumn: day_name
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column is_weekend
+				dataType: int64
+				formatString: 0
+				lineageTag: cdc47a91-8106-4f25-9ff1-4144769da233
+				sourceLineageTag: is_weekend
+				summarizeBy: none
+				sourceColumn: is_weekend
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_date = entity
+				mode: directLake
+				source
+					entityName: dim_date
+					schemaName: dbo
+					expressionSource: 'DirectLake - WH_Gold'
+
+		table dim_household
+			lineageTag: 94845055-e8fa-4f5e-8089-1bbb799f2ec5
+			sourceLineageTag: [dbo].[dim_household]
+
+			column household_key
+				dataType: int64
+				formatString: 0
+				lineageTag: 4f9860ea-94db-47ba-9c76-fc404fa8ae3b
+				sourceLineageTag: household_key
+				summarizeBy: none
+				sourceColumn: household_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column has_demographics
+				dataType: int64
+				formatString: 0
+				lineageTag: 5c44c32b-c022-4b16-9d0d-e400aa5db864
+				sourceLineageTag: has_demographics
+				summarizeBy: sum
+				sourceColumn: has_demographics
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column age_group
+				dataType: string
+				lineageTag: b408976b-e577-4410-a76a-6167c887313d
+				sourceLineageTag: age_group
+				summarizeBy: none
+				sourceColumn: age_group
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column income_band
+				dataType: string
+				lineageTag: f09a482a-2f52-4c6f-88e2-816819416294
+				sourceLineageTag: income_band
+				summarizeBy: none
+				sourceColumn: income_band
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column marital_status
+				dataType: string
+				lineageTag: 2214f8eb-8336-43b9-a60a-2c8d784e2b47
+				sourceLineageTag: marital_status
+				summarizeBy: none
+				sourceColumn: marital_status
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column homeowner
+				dataType: string
+				lineageTag: 4eb6dbce-1b22-446f-8c89-597b89ed67ec
+				sourceLineageTag: homeowner
+				summarizeBy: none
+				sourceColumn: homeowner
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column household_composition
+				dataType: string
+				lineageTag: 86d3bae6-7628-43bc-b3bf-6f01c4391d9d
+				sourceLineageTag: household_composition
+				summarizeBy: none
+				sourceColumn: household_composition
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column household_size
+				dataType: string
+				lineageTag: 13a51180-ae60-497d-a0c7-82b0ab0166a7
+				sourceLineageTag: household_size
+				summarizeBy: none
+				sourceColumn: household_size
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column kids
+				dataType: string
+				lineageTag: b1d43f54-9e59-4f24-bf4e-69efb05a6fc0
+				sourceLineageTag: kids
+				summarizeBy: none
+				sourceColumn: kids
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_household = entity
+				mode: directLake
+				source
+					entityName: dim_household
+					schemaName: dbo
+					expressionSource: 'DirectLake - WH_Gold'
+
+		table dim_product
+			lineageTag: 9dd3bac9-253a-4b9a-8412-b0f4ca516f10
+			sourceLineageTag: [dbo].[dim_product]
+
+			column product_id
+				dataType: int64
+				formatString: 0
+				lineageTag: 519d404b-3526-4508-85cd-bfd6b439a8eb
+				sourceLineageTag: product_id
+				summarizeBy: none
+				sourceColumn: product_id
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column department
+				dataType: string
+				lineageTag: cb812a4a-528b-472e-8bfa-92af40274434
+				sourceLineageTag: department
+				summarizeBy: none
+				sourceColumn: department
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column commodity
+				dataType: string
+				lineageTag: d0f1c93f-8b9e-4cfb-9542-bb7d3583a314
+				sourceLineageTag: commodity
+				summarizeBy: none
+				sourceColumn: commodity
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column sub_commodity
+				dataType: string
+				lineageTag: 3f13f5e6-0102-4746-978f-10d4c44377e8
+				sourceLineageTag: sub_commodity
+				summarizeBy: none
+				sourceColumn: sub_commodity
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column brand_type
+				dataType: string
+				lineageTag: 1812c77a-f87c-4828-9fba-166b6bd58140
+				sourceLineageTag: brand_type
+				summarizeBy: none
+				sourceColumn: brand_type
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column manufacturer
+				dataType: int64
+				formatString: 0
+				lineageTag: 63392838-c4da-434b-96d3-480813c83971
+				sourceLineageTag: manufacturer
+				summarizeBy: none
+				sourceColumn: manufacturer
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column pack_size
+				dataType: string
+				lineageTag: 0384224f-2bc8-4ac6-8057-fdc2c476d8db
+				sourceLineageTag: pack_size
+				summarizeBy: none
+				sourceColumn: pack_size
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_product = entity
+				mode: directLake
+				source
+					entityName: dim_product
+					schemaName: dbo
+					expressionSource: 'DirectLake - WH_Gold'
+
+		table dim_store
+			lineageTag: 4271204f-1696-479c-b303-20adeace115d
+			sourceLineageTag: [dbo].[dim_store]
+
+			column store_id
+				dataType: int64
+				formatString: 0
+				lineageTag: 9b80f36e-bd36-4860-a99c-2b4b1c29499c
+				sourceLineageTag: store_id
+				summarizeBy: none
+				sourceColumn: store_id
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_store = entity
+				mode: directLake
+				source
+					entityName: dim_store
+					schemaName: dbo
+					expressionSource: 'DirectLake - WH_Gold'
+
+		table fact_campaign_reach
+			lineageTag: e84626e6-08e5-4f4f-8fc2-b6e7777e3156
+			sourceLineageTag: [dbo].[fact_campaign_reach]
+
+			measure 'Households Reached' = DISTINCTCOUNT ( fact_campaign_reach[household_key] )
+				formatString: 0
+				lineageTag: aa5717a8-b869-49e6-9ef9-44a4a260dc32
+
+			column household_key
+				dataType: int64
+				formatString: 0
+				lineageTag: 27305bc8-e3b3-4af7-9705-c259255224b6
+				sourceLineageTag: household_key
+				summarizeBy: none
+				sourceColumn: household_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column campaign
+				dataType: int64
+				formatString: 0
+				lineageTag: 5a6ecb97-3052-44c6-97b7-c1e1e806bad8
+				sourceLineageTag: campaign
+				summarizeBy: none
+				sourceColumn: campaign
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition fact_campaign_reach = entity
+				mode: directLake
+				source
+					entityName: fact_campaign_reach
+					schemaName: dbo
+					expressionSource: 'DirectLake - WH_Gold'
+
+			changedProperty = IsHidden
+
+		table fact_coupon_redemption
+			lineageTag: 722b5cac-a4b9-4fce-a091-4fc059b2a458
+			sourceLineageTag: [dbo].[fact_coupon_redemption]
+
+			measure 'Coupon Redemptions' = COUNTROWS ( fact_coupon_redemption )
+				formatString: 0
+				lineageTag: 7d99c498-9093-48e3-9b2d-fc668463ae40
+
+			measure 'Redeeming Households' = DISTINCTCOUNT ( fact_coupon_redemption[household_key] )
+				formatString: 0
+				lineageTag: a8dcfa16-ad78-44cc-8387-43cbde347033
+
+			measure 'Redemption Rate' = DIVIDE ( [Redeeming Households], [Households Reached] )
+				formatString: 0.0%;-0.0%;0.0%
+				lineageTag: 6fbdffb7-418c-46f6-8d06-13208fc39958
+
+				changedProperty = FormatString
+
+			column household_key
+				dataType: int64
+				formatString: 0
+				lineageTag: 440ecc74-4bfa-4dd5-89b5-18c45b8292bd
+				sourceLineageTag: household_key
+				summarizeBy: sum
+				sourceColumn: household_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column campaign
+				dataType: int64
+				formatString: 0
+				lineageTag: 37ba9052-ade3-4546-95db-c1ce5d6585b2
+				sourceLineageTag: campaign
+				summarizeBy: sum
+				sourceColumn: campaign
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column coupon_upc
+				dataType: int64
+				formatString: 0
+				lineageTag: 3e96fa95-4642-4f21-bb3e-72e9f2549c03
+				sourceLineageTag: coupon_upc
+				summarizeBy: sum
+				sourceColumn: coupon_upc
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column redeem_date
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 3829e956-587c-41a5-b590-4900e8189d45
+				sourceLineageTag: redeem_date
+				summarizeBy: none
+				sourceColumn: redeem_date
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition fact_coupon_redemption = entity
+				mode: directLake
+				source
+					entityName: fact_coupon_redemption
+					schemaName: dbo
+					expressionSource: 'DirectLake - WH_Gold'
+
+			changedProperty = IsHidden
+
+		table fact_sales
+			lineageTag: 97a75589-a172-4caa-95a1-74c1325b7fdd
+			sourceLineageTag: [dbo].[fact_sales]
+
+			measure 'Total Sales' = SUM ( fact_sales[sales_value] )
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: 9ce5b175-3437-40e6-8ff5-5710f275482a
+
+				changedProperty = FormatString
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			measure Units = ```
+					
+					        CALCULATE ( SUM ( fact_sales[quantity] ),
+					            KEEPFILTERS ( NOT dim_product[department] IN { "KIOSK-GAS", "MISC SALES TRAN" } ) )
+					```
+				formatString: 0.00
+				lineageTag: f06df5de-258c-4d5b-91ff-858123ea7049
+
+				changedProperty = FormatString
+
+			measure Baskets = DISTINCTCOUNT ( fact_sales[basket_id] )
+				formatString: 0
+				lineageTag: ca70e051-d382-44d2-8245-8a0e4605fae9
+
+			measure 'Active Households' = DISTINCTCOUNT ( fact_sales[household_key] )
+				formatString: 0
+				lineageTag: d9fd9865-e93f-4e91-a02d-0b50853119fc
+
+			measure 'Avg Basket Value' = DIVIDE ( [Total Sales], [Baskets] )
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: a1e10a85-af75-4234-baba-fb21906a4524
+
+				changedProperty = FormatString
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			measure 'Sales per Household' = DIVIDE ( [Total Sales], [Active Households] )
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: 13e79b62-42c0-45b4-9b38-7abc29272cba
+
+				changedProperty = FormatString
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			measure 'Shelf Value' = SUM ( fact_sales[shelf_value] )
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: 2ab0371c-a0d3-47f2-ae5f-6b1358adc19c
+
+				changedProperty = FormatString
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			measure 'Total Discount' = SUM ( fact_sales[total_discount] )
+				formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+				lineageTag: 8f4694ae-7994-45fd-92bc-73bac2afd5db
+
+				changedProperty = FormatString
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+			measure 'Discount %' = DIVIDE ( [Total Discount], [Shelf Value] )
+				formatString: 0.0%;-0.0%;0.0%
+				lineageTag: 2f01e952-588d-4ee3-96cf-b7b294abb474
+
+				changedProperty = FormatString
+
+			measure 'Promoted Sales' = CALCULATE ( [Total Sales], fact_sales[is_promoted] = 1 )
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: 1a6ede30-b4a4-4cbb-ac4c-f050c89f9c63
+
+				changedProperty = FormatString
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			measure 'Promoted Sales %' = DIVIDE ( [Promoted Sales], [Total Sales] )
+				lineageTag: ab381b4c-57f2-4bcf-abfe-c5d976e78e8c
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Avg Weekly Units Promoted' = ```
+					
+					        CALCULATE (
+					            AVERAGEX (
+					                SUMMARIZE ( fact_sales, fact_sales[product_id], fact_sales[store_id], fact_sales[week_no] ),
+					                CALCULATE ( SUM ( fact_sales[quantity] ) ) ),
+					            fact_sales[is_promoted] = 1,
+					            fact_sales[is_valid_sale] = 1,
+					            KEEPFILTERS ( NOT dim_product[department] IN { "KIOSK-GAS", "MISC SALES TRAN" } ) )
+					```
+				formatString: 0.00
+				lineageTag: 7b1d04db-846f-4d4a-b62e-945997036523
+
+				changedProperty = FormatString
+
+			measure 'Avg Weekly Units Not Promoted' = ```
+					
+					        CALCULATE (
+					            AVERAGEX (
+					                SUMMARIZE ( fact_sales, fact_sales[product_id], fact_sales[store_id], fact_sales[week_no] ),
+					                CALCULATE ( SUM ( fact_sales[quantity] ) ) ),
+					            fact_sales[is_promoted] = 0,
+					            fact_sales[is_valid_sale] = 1,
+					            KEEPFILTERS ( NOT dim_product[department] IN { "KIOSK-GAS", "MISC SALES TRAN" } ) )
+					```
+				formatString: 0.00
+				lineageTag: 462e0f5d-8e9d-4e04-9b2f-a9bb68544fb1
+
+				changedProperty = FormatString
+
+			measure 'Sales Lift %' = ```
+					
+					        DIVIDE ( [Avg Weekly Units Promoted] - [Avg Weekly Units Not Promoted],
+					                 [Avg Weekly Units Not Promoted] )
+					```
+				formatString: 0.0%;-0.0%;0.0%
+				lineageTag: 1288b2c9-29ce-40a6-a6b3-ebe35c40629c
+
+				changedProperty = FormatString
+
+			measure 'Units Display Only' = ```
+					
+					        CALCULATE ( [Avg Weekly Units Promoted], fact_sales[on_display] = 1, fact_sales[in_mailer] = 0 )
+					```
+				lineageTag: 7abec8ec-bddb-48f7-9f3a-1ac24db6b1f3
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Units Mailer Only' = ```
+					
+					        CALCULATE ( [Avg Weekly Units Promoted], fact_sales[on_display] = 0, fact_sales[in_mailer] = 1 )
+					```
+				lineageTag: 9de995f1-003e-4a78-be05-9389f084871b
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Units Display + Mailer' = ```
+					
+					        CALCULATE ( [Avg Weekly Units Promoted], fact_sales[on_display] = 1, fact_sales[in_mailer] = 1 )
+					```
+				lineageTag: 47b897bb-cc39-42b6-aaa7-85a7c9a24778
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Lift % Display Only' = ```
+					
+					        DIVIDE ( [Units Display Only] - [Avg Weekly Units Not Promoted], [Avg Weekly Units Not Promoted] )
+					```
+				lineageTag: 8ca4a49a-cd03-4dc7-8ad2-c751e96ce4b6
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Lift % Mailer Only' = ```
+					
+					        DIVIDE ( [Units Mailer Only] - [Avg Weekly Units Not Promoted], [Avg Weekly Units Not Promoted] )
+					```
+				lineageTag: 759e0002-a7e4-48da-8fa0-1d4b39f4f7b7
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Lift % Display + Mailer' = ```
+					
+					        DIVIDE ( [Units Display + Mailer] - [Avg Weekly Units Not Promoted], [Avg Weekly Units Not Promoted] )
+					```
+				formatString: 0.0%;-0.0%;0.0%
+				lineageTag: e28c0213-90a6-4e9d-8c90-8b4ee1cbc85f
+
+				changedProperty = FormatString
+
+			measure 'Demographic Coverage %' = ```
+					
+					        DIVIDE (
+					            CALCULATE ( [Active Households], dim_household[has_demographics] = 1 ),
+					            [Active Households] )
+					```
+				lineageTag: c65e1c34-53eb-4782-95df-054b217acb35
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Top 20% Household Sales Share' = ```
+					
+					        VAR hh = ADDCOLUMNS ( VALUES ( dim_household[household_key] ), "@sales", [Total Sales] )
+					        VAR topHH = TOPN ( ROUND ( COUNTROWS ( hh ) * 0.2, 0 ), hh, [@sales], DESC )
+					        RETURN DIVIDE ( SUMX ( topHH, [@sales] ), SUMX ( hh, [@sales] ) )
+					```
+				lineageTag: 3e37ac03-d5ea-406a-b2fd-8b942a722fce
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Sales per HH Reached' = ```
+					
+					        CALCULATE ( [Sales per Household],
+					            TREATAS ( VALUES ( fact_campaign_reach[household_key] ), dim_household[household_key] ) )
+					```
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: a82c3767-fb5f-4e7f-8470-d0448835a237
+
+				changedProperty = FormatString
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			measure 'Sales per HH Not Reached' = ```
+					
+					        CALCULATE ( [Sales per Household],
+					            EXCEPT ( VALUES ( dim_household[household_key] ),
+					                     VALUES ( fact_campaign_reach[household_key] ) ) )
+					```
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: e5743eae-b8b9-4fb2-b756-a6354258c6ca
+
+				changedProperty = IsHidden
+
+				changedProperty = FormatString
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			measure 'Campaign Reach Uplift %' = ```
+					
+					        DIVIDE ( [Sales per HH Reached] - [Sales per HH Not Reached], [Sales per HH Not Reached] )
+					```
+				lineageTag: 7abd6423-2cd0-46ff-98ac-b9c4fac0bf2d
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column basket_id
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 83ff5305-ed9e-4724-92fb-08fd632185c3
+				sourceLineageTag: basket_id
+				summarizeBy: sum
+				sourceColumn: basket_id
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column household_key
+				dataType: int64
+				formatString: 0
+				lineageTag: e83575c1-5ad7-4824-a459-9df1ac8a29ad
+				sourceLineageTag: household_key
+				summarizeBy: none
+				sourceColumn: household_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column product_id
+				dataType: int64
+				formatString: 0
+				lineageTag: 5e2b5fae-3e1d-4d19-b9f3-870b267bc0d3
+				sourceLineageTag: product_id
+				summarizeBy: none
+				sourceColumn: product_id
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column store_id
+				dataType: int64
+				formatString: 0
+				lineageTag: 7e2b0964-bb05-49a4-980b-e6490d5a4174
+				sourceLineageTag: store_id
+				summarizeBy: none
+				sourceColumn: store_id
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column trans_date
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 85e2daca-79ec-4fc3-a669-cab5beb78939
+				sourceLineageTag: trans_date
+				summarizeBy: none
+				sourceColumn: trans_date
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column week_no
+				dataType: int64
+				formatString: 0
+				lineageTag: d10ff943-f342-4730-98ec-361d93ff04fd
+				sourceLineageTag: week_no
+				summarizeBy: sum
+				sourceColumn: week_no
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column trans_hour
+				dataType: int64
+				formatString: 0
+				lineageTag: 20ad170c-82b6-4ccc-900c-d2d3acb2e37d
+				sourceLineageTag: trans_hour
+				summarizeBy: sum
+				sourceColumn: trans_hour
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column quantity
+				dataType: int64
+				formatString: 0
+				lineageTag: 045fdac6-a9c6-4638-b96d-3167e3472f07
+				sourceLineageTag: quantity
+				summarizeBy: sum
+				sourceColumn: quantity
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column sales_value
+				dataType: decimal
+				formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+				lineageTag: 62f62c8e-694b-4a2c-b6df-29d2c448c05b
+				sourceLineageTag: sales_value
+				summarizeBy: sum
+				sourceColumn: sales_value
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+			column retail_disc
+				dataType: decimal
+				formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+				lineageTag: 87f54a57-ddce-48eb-8eae-58a823366929
+				sourceLineageTag: retail_disc
+				summarizeBy: sum
+				sourceColumn: retail_disc
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+			column coupon_disc
+				dataType: decimal
+				formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+				lineageTag: bca5c3e7-9b8c-45fb-810c-1ace41f643b8
+				sourceLineageTag: coupon_disc
+				summarizeBy: sum
+				sourceColumn: coupon_disc
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+			column coupon_match_disc
+				dataType: decimal
+				formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+				lineageTag: e80d45ce-2e27-4709-b60e-50f16d1c83cd
+				sourceLineageTag: coupon_match_disc
+				summarizeBy: sum
+				sourceColumn: coupon_match_disc
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+			column shelf_value
+				dataType: decimal
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: 5f1ae903-dc1d-40e3-af25-a6c9a4517b06
+				sourceLineageTag: shelf_value
+				summarizeBy: sum
+				sourceColumn: shelf_value
+
+				changedProperty = IsHidden
+
+				changedProperty = FormatString
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			column total_discount
+				dataType: decimal
+				formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+				lineageTag: fb80df4e-12ec-418d-a997-9f8ce7ff5e41
+				sourceLineageTag: total_discount
+				summarizeBy: sum
+				sourceColumn: total_discount
+
+				changedProperty = IsHidden
+
+				changedProperty = FormatString
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+			column on_display
+				dataType: int64
+				formatString: 0
+				lineageTag: 462fe07f-20f8-4bdb-bb70-a14f7356e11e
+				sourceLineageTag: on_display
+				summarizeBy: sum
+				sourceColumn: on_display
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column in_mailer
+				dataType: int64
+				formatString: 0
+				lineageTag: 50f8d64a-5eed-4563-b1f2-7c37c49a8737
+				sourceLineageTag: in_mailer
+				summarizeBy: sum
+				sourceColumn: in_mailer
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column is_promoted
+				dataType: int64
+				formatString: 0
+				lineageTag: d6c8c187-227e-423e-b80e-e871977b1142
+				sourceLineageTag: is_promoted
+				summarizeBy: sum
+				sourceColumn: is_promoted
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column is_valid_sale
+				dataType: int64
+				formatString: 0
+				lineageTag: bb3ecb5d-48a8-41b3-adbe-996178cf1c79
+				sourceLineageTag: is_valid_sale
+				summarizeBy: sum
+				sourceColumn: is_valid_sale
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition fact_sales = entity
+				mode: directLake
+				source
+					entityName: fact_sales
+					schemaName: dbo
+					expressionSource: 'DirectLake - WH_Gold'
+
+			changedProperty = IsHidden
+
+		relationship 2360698d-84ea-90e6-8a66-62b9ec48ac10
+			fromColumn: fact_sales.trans_date
+			toColumn: dim_date.date
+
+		relationship 699f880b-1e5f-79d9-4da3-43eb96d6fee8
+			fromColumn: fact_sales.product_id
+			toColumn: dim_product.product_id
+
+		relationship 2c34e38c-0a20-ff9a-e5e1-eca7e1cb1b85
+			fromColumn: fact_sales.household_key
+			toColumn: dim_household.household_key
+
+		relationship 54a64bf6-5570-30f1-b9ef-acdc8839a3eb
+			fromColumn: fact_sales.store_id
+			toColumn: dim_store.store_id
+
+		relationship 8d0a7b31-f214-3490-e91c-68d63355c780
+			fromColumn: fact_campaign_reach.campaign
+			toColumn: dim_campaign.campaign
+
+		relationship cc7495fd-f41e-864e-af60-d8fa3a540749
+			fromColumn: fact_campaign_reach.household_key
+			toColumn: dim_household.household_key
+
+		relationship rel_coupon_household
+			fromColumn: fact_coupon_redemption.household_key
+			toColumn: dim_household.household_key
+
+		relationship rel_coupon_date
+			fromColumn: fact_coupon_redemption.redeem_date
+			toColumn: dim_date.date
+
+		relationship rel_coupon_campaign
+			fromColumn: fact_coupon_redemption.campaign
+			toColumn: dim_campaign.campaign
+
+		expression 'DirectLake - WH_Gold' =
+				let
+				    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/784b4bca-2fd3-4f66-9661-b9e1eaac246a/753ebc22-c3f1-44da-b35a-61df23261d47", [HierarchicalNavigation=true])
+				in
+				    Source
+			lineageTag: a8dae189-4ead-4110-8e60-5dd2dd0252a5
+
+			annotation PBI_IncludeFutureArtifacts = False
+
+		annotation __PBI_TimeIntelligenceEnabled = 1
+
+		annotation PBI_QueryOrder = ["DirectLake - WH_Gold"]
+
+		annotation __LastRPTime = 134407631955754771
+
+		annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb","WebModelingEdit","TMDLView_Desktop","DaxQueryView_Desktop"]
+
