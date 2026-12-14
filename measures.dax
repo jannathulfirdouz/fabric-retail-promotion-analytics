@@ -1,0 +1,104 @@
+// =====================================================================
+// SM_Dunnhumby_Retail : final DAX measures
+// Project : Microsoft Fabric Retail Analytics (dunnhumby The Complete Journey)
+// Notes   :
+//   - KIOSK-GAS and MISC SALES TRAN are excluded from unit-based measures
+//     because their quantity column does not hold item counts.
+//   - KEEPFILTERS keeps report filters (e.g. a department slicer) working.
+//   - Sales Lift compares avg weekly units per product/store/week
+//     in promoted vs non-promoted weeks.
+// =====================================================================
+
+DEFINE
+    // ---------- Core sales ----------
+    MEASURE fact_sales[Total Sales] = SUM ( fact_sales[sales_value] )
+    MEASURE fact_sales[Units] =
+        CALCULATE ( SUM ( fact_sales[quantity] ),
+            KEEPFILTERS ( NOT dim_product[department] IN { "KIOSK-GAS", "MISC SALES TRAN" } ) )
+    MEASURE fact_sales[Baskets] = DISTINCTCOUNT ( fact_sales[basket_id] )
+    MEASURE fact_sales[Active Households] = DISTINCTCOUNT ( fact_sales[household_key] )
+    MEASURE fact_sales[Avg Basket Value] = DIVIDE ( [Total Sales], [Baskets] )
+    MEASURE fact_sales[Sales per Household] = DIVIDE ( [Total Sales], [Active Households] )
+
+    // ---------- Discounts ----------
+    MEASURE fact_sales[Shelf Value] = SUM ( fact_sales[shelf_value] )
+    MEASURE fact_sales[Total Discount] = SUM ( fact_sales[total_discount] )
+    MEASURE fact_sales[Discount %] = DIVIDE ( [Total Discount], [Shelf Value] )
+
+    // ---------- Promotion effectiveness ----------
+    MEASURE fact_sales[Promoted Sales] = CALCULATE ( [Total Sales], fact_sales[is_promoted] = 1 )
+    MEASURE fact_sales[Promoted Sales %] = DIVIDE ( [Promoted Sales], [Total Sales] )
+    MEASURE fact_sales[Avg Weekly Units Promoted] =
+        CALCULATE (
+            AVERAGEX (
+                SUMMARIZE ( fact_sales, fact_sales[product_id], fact_sales[store_id], fact_sales[week_no] ),
+                CALCULATE ( SUM ( fact_sales[quantity] ) ) ),
+            fact_sales[is_promoted] = 1,
+            fact_sales[is_valid_sale] = 1,
+            KEEPFILTERS ( NOT dim_product[department] IN { "KIOSK-GAS", "MISC SALES TRAN" } ) )
+    MEASURE fact_sales[Avg Weekly Units Not Promoted] =
+        CALCULATE (
+            AVERAGEX (
+                SUMMARIZE ( fact_sales, fact_sales[product_id], fact_sales[store_id], fact_sales[week_no] ),
+                CALCULATE ( SUM ( fact_sales[quantity] ) ) ),
+            fact_sales[is_promoted] = 0,
+            fact_sales[is_valid_sale] = 1,
+            KEEPFILTERS ( NOT dim_product[department] IN { "KIOSK-GAS", "MISC SALES TRAN" } ) )
+    MEASURE fact_sales[Sales Lift %] =
+        DIVIDE ( [Avg Weekly Units Promoted] - [Avg Weekly Units Not Promoted],
+                 [Avg Weekly Units Not Promoted] )
+
+    // ---------- Lift by promotion type ----------
+    MEASURE fact_sales[Units Display Only] =
+        CALCULATE ( [Avg Weekly Units Promoted], fact_sales[on_display] = 1, fact_sales[in_mailer] = 0 )
+    MEASURE fact_sales[Units Mailer Only] =
+        CALCULATE ( [Avg Weekly Units Promoted], fact_sales[on_display] = 0, fact_sales[in_mailer] = 1 )
+    MEASURE fact_sales[Units Display + Mailer] =
+        CALCULATE ( [Avg Weekly Units Promoted], fact_sales[on_display] = 1, fact_sales[in_mailer] = 1 )
+    MEASURE fact_sales[Lift % Display Only] =
+        DIVIDE ( [Units Display Only] - [Avg Weekly Units Not Promoted], [Avg Weekly Units Not Promoted] )
+    MEASURE fact_sales[Lift % Mailer Only] =
+        DIVIDE ( [Units Mailer Only] - [Avg Weekly Units Not Promoted], [Avg Weekly Units Not Promoted] )
+    MEASURE fact_sales[Lift % Display + Mailer] =
+        DIVIDE ( [Units Display + Mailer] - [Avg Weekly Units Not Promoted], [Avg Weekly Units Not Promoted] )
+
+    // ---------- Customer insights ----------
+    MEASURE fact_sales[Demographic Coverage %] =
+        DIVIDE (
+            CALCULATE ( [Active Households], dim_household[has_demographics] = 1 ),
+            [Active Households] )
+    MEASURE fact_sales[Top 20% Household Sales Share] =
+        VAR hh = ADDCOLUMNS ( VALUES ( dim_household[household_key] ), "@sales", [Total Sales] )
+        VAR topHH = TOPN ( ROUND ( COUNTROWS ( hh ) * 0.2, 0 ), hh, [@sales], DESC )
+        RETURN DIVIDE ( SUMX ( topHH, [@sales] ), SUMX ( hh, [@sales] ) )
+
+    // ---------- Campaigns and coupons ----------
+    MEASURE fact_campaign_reach[Households Reached] = DISTINCTCOUNT ( fact_campaign_reach[household_key] )
+    MEASURE fact_coupon_redemption[Coupon Redemptions] = COUNTROWS ( fact_coupon_redemption )
+    MEASURE fact_coupon_redemption[Redeeming Households] = DISTINCTCOUNT ( fact_coupon_redemption[household_key] )
+    MEASURE fact_coupon_redemption[Redemption Rate] = DIVIDE ( [Redeeming Households], [Households Reached] )
+    MEASURE fact_sales[Sales per HH Reached] =
+        CALCULATE ( [Sales per Household],
+            TREATAS ( VALUES ( fact_campaign_reach[household_key] ), dim_household[household_key] ) )
+    MEASURE fact_sales[Sales per HH Not Reached] =
+        CALCULATE ( [Sales per Household],
+            EXCEPT ( VALUES ( dim_household[household_key] ),
+                     VALUES ( fact_campaign_reach[household_key] ) ) )
+    // Gap reflects targeting of high-value customers (selection bias), not proven campaign impact
+    MEASURE fact_sales[Reached vs Not Reached Spend Gap %] =
+        DIVIDE ( [Sales per HH Reached] - [Sales per HH Not Reached], [Sales per HH Not Reached] )
+
+// ---------- Headline KPI check ----------
+EVALUATE
+ROW (
+    "Total Sales", [Total Sales],
+    "Baskets", [Baskets],
+    "Avg Basket Value", [Avg Basket Value],
+    "Discount %", [Discount %],
+    "Promoted Sales %", [Promoted Sales %],
+    "Sales Lift %", [Sales Lift %],
+    "Lift Display + Mailer", [Lift % Display + Mailer],
+    "Top 20% HH Share", [Top 20% Household Sales Share],
+    "Redemption Rate", [Redemption Rate],
+    "Spend Gap %", [Reached vs Not Reached Spend Gap %]
+)
