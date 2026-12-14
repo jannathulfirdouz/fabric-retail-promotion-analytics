@@ -1,5 +1,5 @@
-// =====================================================================
-// SM_Dunnhumby_Retail : final DAX measures
+
+// SM_Dunnhumby_Retail : DAX measures
 // Project : Microsoft Fabric Retail Analytics (dunnhumby The Complete Journey)
 // Notes   :
 //   - KIOSK-GAS and MISC SALES TRAN are excluded from unit-based measures
@@ -7,7 +7,7 @@
 //   - KEEPFILTERS keeps report filters (e.g. a department slicer) working.
 //   - Sales Lift compares avg weekly units per product/store/week
 //     in promoted vs non-promoted weeks.
-// =====================================================================
+
 
 DEFINE
     // ---------- Core sales ----------
